@@ -7,8 +7,8 @@ Craft CMS plugin to use with [StoryChief](https://storychief.io).
 | Craft CMS version | Branch                                                                             |
 |-------------------|------------------------------------------------------------------------------------|
 | Craft CMS 5       | [craft-cms-5](https://github.com/Story-Chief/StoryChief-CraftCMS/tree/craft-cms-5) |
-| Craft CMS 4       | [craft-cms-4](https://github.com/Story-Chief/StoryChief-CraftCMS/tree/craft-cms-4) |
-| Craft CMS 3       | [craft-cms-3](https://github.com/Story-Chief/StoryChief-CraftCMS/tree/craft-cms-3) |
+| Craft CMS 4 (legacy) | [craft-cms-4](https://github.com/Story-Chief/StoryChief-CraftCMS/tree/craft-cms-4) |
+| Craft CMS 3 (legacy) | [craft-cms-3](https://github.com/Story-Chief/StoryChief-CraftCMS/tree/craft-cms-3) |
 
 If you are still using Craft CMS 2.x, you can find the [right plugin here](https://github.com/Story-Chief/craft-cms-module-storychief).
 
@@ -46,7 +46,11 @@ Save it.
 
 Finally, back to your StoryChief CRAFT CMS channel configuration, fill up your CRAFT CMS site URL and save
 
-:)
+## Updating field mappings and syncing new custom fields
+
+To change field mappings or receive values for new StoryChief custom fields, temporarily disable read-only mode in Craft by setting `allowAdminChanges` to `true`.
+
+Open your Craft destination’s **Edit** page in StoryChief. This triggers a `test` event that syncs the latest custom field definitions. In Craft, open the StoryChief plugin settings, update **Field Mapping**, and save. You can then restore `allowAdminChanges` to `false`.
 
 ## Events
 

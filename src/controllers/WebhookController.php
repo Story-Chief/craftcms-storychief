@@ -226,6 +226,10 @@ class WebhookController extends Controller
 
     protected function handleTestEventType()
     {
+        if (Craft::$app->getProjectConfig()->readOnly) {
+            return '';
+        }
+
         $storyChiefPlugin = Craft::$app->plugins->getPlugin('storychief-v3');
         $currentSettings = $storyChiefPlugin->getSettings()->toArray();
         if (isset($this->payload['data']['custom_fields']['data'])) {
